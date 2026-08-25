@@ -4,7 +4,13 @@ user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
 /* Allows FlexFox SVG icons to follow Firefox light and dark themes. */
 user_pref("svg.context-properties.content.enabled",              true);
 /* Required for FlexFox vertical tabs. Equivalent to disabling "Expand sidebar on hover". */
-user_pref("sidebar.visibility",                         "always-show");
+user_pref("sidebar.visibility",                     "expand-on-hover");
+/* Fedora Firefox 154 target: native vertical tabs with hover expansion. */
+user_pref("sidebar.revamp",                                    true);
+user_pref("sidebar.verticalTabs",                              true);
+
+/* Keep only disposable HTTP cache in per-login RAM. No profile syncing. */
+user_pref("browser.cache.disk.parent_directory", "/run/user/1000/firefox");
 
 /* 🚫 FlexFox Control */
 /* Instantly disables all FlexFox styles without restarting Firefox. Useful for troubleshooting. */
@@ -211,7 +217,10 @@ user_pref("uc.flex.auto-hide-window-controls",                  false);
 /* Restores Firefox's default window control placement in horizontal tabs mode. */
 user_pref("uc.flex.restore-window-controls-on-tabbar",          false);
 /* Restores Firefox's default window control icons. */
-user_pref("uc.flex.revert-to-original-window-controls",         false);
+user_pref("uc.flex.revert-to-original-window-controls",          true);
+/* Keep Sidebery absent and leave Fedora/GNOME window controls unthemed. */
+user_pref("uc.flex.skip-loading-uc-sidebery.css",                 true);
+user_pref("uc.flex.skip-loading-uc-window-controls.css",          true);
 /* Sets the window control icons.
    1 = Traffic Light (default)
    2 = Yosemite Buttons
@@ -289,18 +298,18 @@ user_pref("uc.flex.move-pip-volume-to-top",                     false);
 
 /* 🧊 Windows Mica */
 /* Enables the Windows Mica backdrop in Firefox (Windows 11 only). */
-user_pref("widget.windows.mica",                                false);
+// user_pref("widget.windows.mica",                             false);
 /* Controls Mica for popup menus.
    0 = Off
    1 = On
    2 = Auto (default) */
-user_pref("widget.windows.mica.popups",                             2);
+// user_pref("widget.windows.mica.popups",                          2);
 /* Sets the Windows backdrop type.
    0 = Auto or none
    1 = Mica
    2 = Acrylic (default)
    3 = Mica Alt */
-user_pref("widget.windows.mica.toplevel-backdrop",                  2);
+// user_pref("widget.windows.mica.toplevel-backdrop",               2);
 /* Forces Mica to work with all Firefox themes (requires widget.windows.mica). */
 user_pref("uc.flex.browser-mica-force-enabled-on-all-themes",   false);
 /* Sets Mica overlay transparency.
@@ -309,7 +318,7 @@ user_pref("uc.flex.browser-mica-transparency-level",                2);
 
 /* ✨ Transparent Browser */
 /* Allows web content and Sidebery to become transparent. Restart Firefox to apply changes. */
-user_pref("browser.tabs.allow_transparent_browser",             false);
+// user_pref("browser.tabs.allow_transparent_browser",          false);
 /* Sets the Solid Page color scheme.
    0 = Black
    1 = White (default)
@@ -344,11 +353,11 @@ user_pref("uc.flex.browser-wallpaper-contrast-level",               2);
 
 /* ⚙️ Firefox Native Settings */
 /* Delays loading pinned tabs until selected to improve startup speed. */
-user_pref("browser.sessionstore.restore_pinned_tabs_on_demand",  true);
+// user_pref("browser.sessionstore.restore_pinned_tabs_on_demand", true);
 /* Fades manually unloaded tabs in native tabs. */
-user_pref("browser.tabs.fadeOutExplicitlyUnloadedTabs",          true);
+// user_pref("browser.tabs.fadeOutExplicitlyUnloadedTabs",       true);
 /* Fades tabs that have not yet been restored after startup in native tabs. */
-user_pref("browser.tabs.fadeOutUnloadedTabs",                   false);
+// user_pref("browser.tabs.fadeOutUnloadedTabs",                false);
 
 /* 🧩 Optional native Firefox preferences */
 /* Sets the overall Firefox interface scale. 1.25 = 125% scaling. */
