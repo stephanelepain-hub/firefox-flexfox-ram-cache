@@ -24,4 +24,6 @@ sync unit is used. This avoids conflicting RAM and disk copies during crashes,
 suspend, logout, or reboot.
 
 See [ram-cache/README.md](ram-cache/README.md) for the safety model and
-[qa/cache-canary-results.md](qa/cache-canary-results.md) for acceptance data.
+[qa/cache-canary-results.md](qa/cache-canary-results.md) for isolated acceptance
+data. The post-deployment checks are recorded in
+[qa/production-runtime-results.md](qa/production-runtime-results.md).
