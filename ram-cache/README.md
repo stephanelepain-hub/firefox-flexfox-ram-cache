@@ -37,7 +37,10 @@ Firefox's `about:cache` page should also report the disk cache under
 1. Stop Firefox and verify that no browser/content process holds the profile.
 2. Back up the current `user.js` and `prefs.js`.
 3. Remove only the `browser.cache.disk.parent_directory` line from `user.js`.
-4. Restart Firefox and verify `about:cache` has returned to the normal disk
+4. Remove the matching imported `user_pref` line from `prefs.js` while Firefox
+   remains stopped. Removing it only from `user.js` does not clear a value that
+   Firefox has already imported into `prefs.js`.
+5. Restart Firefox and verify `about:cache` has returned to the normal disk
    cache root.
 
 Do not delete or synchronize the Firefox profile. The tmpfs cache can be left
